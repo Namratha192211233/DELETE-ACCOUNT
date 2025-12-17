@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete Account - Stock Learning App</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; }
+        body { background: linear-gradient(135deg, #f8fdf8 0%, #e8f5e9 100%); display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; }
+        .container { background-color: white; padding: 40px; border-radius: 16px; box-shadow: 0 10px 30px rgba(46, 125, 50, 0.15); width: 100%; max-width: 500px; text-align: center; position: relative; overflow: hidden; }
+        .leaf-decoration { position: absolute; top: -30px; right: -30px; width: 150px; height: 150px; background-color: #e8f5e9; border-radius: 50%; z-index: 0; }
+        .leaf-decoration:before { content: "📉"; position: absolute; font-size: 70px; top: 40px; right: 40px; transform: rotate(20deg); }
+        .content { position: relative; z-index: 1; }
+        .app-icon { font-size: 48px; margin-bottom: 15px; color: #2e7d32; }
+        h2 { color: #2e7d32; margin-bottom: 10px; font-size: 28px; }
+        .subtitle { color: #4caf50; margin-bottom: 25px; font-size: 16px; }
+        .warning-box { background-color: #fff8e1; border-left: 4px solid #ffa000; padding: 15px; margin-bottom: 25px; text-align: left; border-radius: 8px; }
+        .warning-box h3 { color: #ff6f00; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+        input { width: 100%; padding: 14px; margin-bottom: 15px; border: 1px solid #c8e6c9; border-radius: 10px; background-color: #f8fdf8; }
+        .delete-btn { background: linear-gradient(to right, #ff5252, #ff6b6b); color: white; padding: 16px; border-radius: 10px; cursor: pointer; width: 100%; border: none; font-size: 18px; }
+        .confirmation-message { text-align: center; padding: 40px; }
+        .home-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 20px;
+            background: #2e7d32;
+            color: white;
+            border-radius: 10px;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="leaf-decoration"></div>
+
+    <!-- DELETE FORM -->
+    <div id="deleteForm" class="content">
+        <div class="app-icon"><i class="fas fa-chart-line"></i></div>
+        <h2>Delete Your Account</h2>
+        <p class="subtitle">We’re sorry to see you leave the Stock Learning App.</p>
+
+        <div class="warning-box">
+            <h3><i class="fas fa-exclamation-triangle"></i> Important Notice</h3>
+            <p>Deleting your account will permanently remove all your learning progress, tutorials, and user data.</p>
+        </div>
+
+        <input type="email" id="email" placeholder="Enter your registered email" required>
+        <input type="password" id="password" placeholder="Enter your password" required>
+
+        <button class="delete-btn" onclick="showConfirmation()">
+            <i class="fas fa-trash-alt"></i> Delete My Account
+        </button>
+    </div>
+
+    <!-- CONFIRMATION -->
+    <div id="confirmation" class="confirmation-message" style="display: none;">
+        <div class="app-icon"><i class="fas fa-check-circle" style="color: #4caf50;"></i></div>
+        <h2>Account Deleted Successfully</h2>
+        <p>Your Stock Learning App account and all associated data have been permanently removed.</p>
+        <a href="#" class="home-btn">Return to Home</a>
+    </div>
+</div>
+
+<script>
+function showConfirmation() {
+    document.getElementById("deleteForm").style.display = "none";
+    document.getElementById("confirmation").style.display = "block";
+}
+</script>
+
+</body>
+</html>
